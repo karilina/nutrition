@@ -5,6 +5,8 @@ import { repo, sync, onSyncChange, allFiles } from './app.js';
 import { initProductsView } from './ui/products-view.js';
 import { initRecipesView, flushRecipeEditor } from './ui/recipes-view.js';
 import { initSettingsView } from './ui/settings-view.js';
+import { initDiaryView } from './ui/diary-view.js';
+import { initProfileSettings } from './ui/profile-settings.js';
 import { scanLookup } from './ui/scanner.js';
 
 const reloadAll = () => sync.loadAll(allFiles());
@@ -28,6 +30,8 @@ initSheet();
 initProductsView();
 initRecipesView();
 initSettingsView({ reloadAll });
+initDiaryView();
+initProfileSettings();
 
 onSyncChange((path, kind) => {
   updateStatus();
@@ -59,4 +63,4 @@ window.addEventListener('online', () => { sync.error = null; sync.flushAll(); up
 
 updateStatus();
 if (!repo.ready) show('settings');
-else { show('products'); reloadAll(); }
+else { show('diary'); reloadAll(); }

@@ -62,5 +62,9 @@ export function initSettingsView({ reloadAll }) {
     if (!confirm('Unustada token sellest seadmest?')) return;
     cfg.token = ''; saveCfg(); render(); sync.onChange(); toast('Token unustatud');
   });
-  register('settings', { title: 'Seaded', render });
+  register('settings', {
+    title: 'Seaded',
+    render,
+    onData: (path, kind, active) => { if (active && kind === 'remote') sections.forEach(s => s.render()); },
+  });
 }

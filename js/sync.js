@@ -60,6 +60,7 @@ export class Sync {
     return this.files[path];
   }
   items(path) { return this.file(path).items; }
+  knownPaths() { return Object.keys(this.files); }
   isLoaded(path) { return this.file(path).loaded; }
   hasPending() { return Object.values(this.pending).some(p => p.length); }
 
