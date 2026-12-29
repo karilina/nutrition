@@ -5,7 +5,7 @@ import { Sync } from './sync.js';
 import { PRODUCTS } from './models/products.js';
 import { RECIPES } from './models/recipes.js';
 
-export const APP_VERSION = '1.4.0';
+export const APP_VERSION = '1.4.1';
 
 export const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
