@@ -1,7 +1,7 @@
 // Päeviku reeglid (puhtad funktsioonid).
 // Päevik on kuude kaupa: diary/2026-12.json. Iga kirje on koopia: nimi ja KBJU
 // salvestatakse lisamise hetkel, nii et toote hilisem muutmine ajalugu ei muuda.
-import { uid, monthOf, parseDateKey, num } from '../util.js';
+import { uid, monthOf, parseDateKey, num, addDays } from '../util.js';
 import { forGrams, add, zero, scale, recipeTotals, recipeBaseWeight } from '../nutrition.js';
 import { per100Of } from './products.js';
 
@@ -110,3 +110,36 @@ export function shortDate(date) {
 
 const WEEKDAYS = ['P', 'E', 'T', 'K', 'N', 'R', 'L'];
 export const weekday = date => WEEKDAYS[parseDateKey(date).getDay()];
+
+/* ---- Ajaloo hoidmine ja kustutamine ---- */
+export const RETENTION_OPTIONS = [null, 7, 30, 90]; // null = hoia igavesti
+
+// Esimene päev, mis jääb alles, kui hoitakse `days` päeva (täna kaasa arvatud)
+export const keepFrom = (today, days) => addDays(today, -(days - 1));
+
+/**
+ * Mida kustutada, kui hoitakse ainult viimased `days` päeva.
+ * @param paths  päeviku failid GitHubis (nt ["diary/2026-10.json", ...])
+ * @returns { deleteFiles: [path], trimFile: path | null, keepFrom }
+ *   deleteFiles — terved kuud, mis on täielikult vanemad
+ *   trimFile    — kuu, kust tuleb eemaldada ainult vanemad päevad
+ */
+export function retentionPlan(paths, today, days) {
+  if (!days) return { deleteFiles: [], trimFile: null, keepFrom: null };
+  const from = keepFrom(today, days);
+  const fromMonth = monthOf(from);
+  const diary = paths.filter(isDiaryPath);
+  return {
+    deleteFiles: diary.filter(p => monthOfPath(p) < fromMonth).sort(),
+    trimFile: diary.find(p => monthOfPath(p) === fromMonth) || null,
+    keepFrom: from,
+  };
+}
+
+export const entriesBefore = (items, date) => items.filter(e => String(e.date) < date);
+
+const MONTHS = ['jaanuar', 'veebruar', 'märts', 'aprill', 'mai', 'juuni', 'juuli', 'august', 'september', 'oktoober', 'november', 'detsember'];
+export function monthLabel(month) { // "2026-12" → "detsember 2026"
+  const [y, m] = month.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+}

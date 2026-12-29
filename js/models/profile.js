@@ -4,7 +4,7 @@ import { num } from '../util.js';
 export const PROFILE = 'profile.json';
 const ID = 'profile';
 
-export const defaultProfile = () => ({ id: ID, goals: { kcal: null, p: null, f: null, c: null } });
+export const defaultProfile = () => ({ id: ID, goals: { kcal: null, p: null, f: null, c: null }, retentionDays: null });
 
 export function getProfile(items) {
   const p = items.find(x => x.id === ID);

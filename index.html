@@ -291,6 +291,20 @@ table.tot .k{color:var(--k);font-weight:600} table.tot .p{color:var(--p)} table.
       <button class="btn primary block" id="g-save">Salvesta eesmärk</button>
     </div>
     <div class="card">
+      <h3>Päeviku ajalugu</h3>
+      <div class="hint">Kehtib kõigis seadmetes. Tooteid, retsepte ja eesmärki see ei puuduta.</div>
+      <div class="sub">Hoia päevikut</div>
+      <div class="seg" id="ret-seg">
+        <button data-days="">Igavesti</button><button data-days="7">7 päeva</button><button data-days="30">30 päeva</button><button data-days="90">90 päeva</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="del-month">Kustuta kuu…</button>
+        <span class="spacer"></span>
+        <button class="btn danger" id="del-all">Kustuta kogu päevik</button>
+      </div>
+      <div class="hint">Kustutatud kirjed jäävad andmete repo Giti ajalukku (näed neid ainult sina). Täielikuks eemaldamiseks tuleb andmete repo uuesti luua.</div>
+    </div>
+    <div class="card">
       <h3>Open Food Facts</h3>
       <label class="check"><input type="checkbox" id="s-off">
         <span>Uue ribakoodi puhul otsi toiteväärtust Open Food Factsist. Sinna saadetakse ainult ribakood.</span></label>

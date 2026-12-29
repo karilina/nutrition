@@ -7,6 +7,27 @@ Isiklik toiteväärtuse rakendus: skanni ribakoode, hoia oma toodete nimekirja j
 - Token hoitakse ainult seadme brauseris, mitte selles repos.
 - Uue ribakoodi korral saab toiteväärtust otsida [Open Food Factsist](https://world.openfoodfacts.org) (saadetakse ainult ribakood).
 
+## Võimalused
+
+- **Tooted**: ribakoodi skannimine, oma toodete nimekiri, otsing (täppidest sõltumata).
+- **Retseptid**: koostisosad grammides, KBJU kokku, 100 g ja portsjoni kohta.
+- **Päevik**: neli toidukorda, tooted ja retseptid, päeva summa ja eesmärk.
+  Kirjed on koopiad: toote või retsepti hilisem muutmine ajalugu ei muuda.
+  Päeviku retsepti saab muuta ainult selles toidukorras või salvestada uue retseptina.
+- **Valmista**: toorest tootest valmis partii (toor- ja valmis kaal), päevikusse valmis toidu grammid.
+- **Päeviku ajalugu**: hoia igavesti / 7 / 30 / 90 päeva, kustuta kuu või kogu päevik.
+
+## Andmed (`nutrition-data`)
+
+```
+products.json         tooted
+recipes.json          retseptid
+profile.json          päeva eesmärk, päeviku hoidmise aeg
+diary/2026-12.json    päevik kuude kaupa
+```
+
+Kõik failid on kujul `{ "version": 1, "items": [...] }`.
+
 ## Ülesehitus
 
 ```

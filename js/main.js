@@ -9,6 +9,7 @@ import { initDiaryView } from './ui/diary-view.js';
 import { initProfileSettings } from './ui/profile-settings.js';
 import { initDiaryRecipes, flushEntryEditor } from './ui/diary-recipes.js';
 import { initBatch } from './ui/batch.js';
+import { initDiaryCleanup, runRetention } from './ui/diary-cleanup.js';
 import { scanLookup } from './ui/scanner.js';
 
 const reloadAll = () => sync.loadAll(allFiles());
@@ -36,6 +37,7 @@ initDiaryView();
 initProfileSettings();
 initDiaryRecipes();
 initBatch();
+initDiaryCleanup();
 
 onSyncChange((path, kind) => {
   updateStatus();
@@ -72,4 +74,4 @@ window.addEventListener('online', () => { sync.error = null; sync.flushAll(); up
 
 updateStatus();
 if (!repo.ready) show('settings');
-else { show('diary'); reloadAll(); }
+else { show('diary'); reloadAll().then(ok => { if (ok) runRetention(); }); }
