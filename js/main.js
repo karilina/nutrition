@@ -7,6 +7,7 @@ import { initRecipesView, flushRecipeEditor } from './ui/recipes-view.js';
 import { initSettingsView } from './ui/settings-view.js';
 import { initDiaryView } from './ui/diary-view.js';
 import { initProfileSettings } from './ui/profile-settings.js';
+import { initDiaryRecipes, flushEntryEditor } from './ui/diary-recipes.js';
 import { scanLookup } from './ui/scanner.js';
 
 const reloadAll = () => sync.loadAll(allFiles());
@@ -32,6 +33,7 @@ initRecipesView();
 initSettingsView({ reloadAll });
 initDiaryView();
 initProfileSettings();
+initDiaryRecipes();
 
 onSyncChange((path, kind) => {
   updateStatus();
@@ -53,12 +55,17 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     hiddenAt = Date.now();
     if (currentView() === 'recipe') flushRecipeEditor();
+    if (currentView() === 'entry') flushEntryEditor();
     sync.flushAll();
     return;
   }
-  if (Date.now() - hiddenAt > 30000 && !sync.hasPending() && !sheetOpen() && currentView() !== 'recipe') reloadAll();
+  if (Date.now() - hiddenAt > 30000 && !sync.hasPending() && !sheetOpen() && !['recipe', 'entry'].includes(currentView())) reloadAll();
 });
-window.addEventListener('pagehide', () => { if (currentView() === 'recipe') flushRecipeEditor(); sync.flushAll(); });
+window.addEventListener('pagehide', () => {
+  if (currentView() === 'recipe') flushRecipeEditor();
+  if (currentView() === 'entry') flushEntryEditor();
+  sync.flushAll();
+});
 window.addEventListener('online', () => { sync.error = null; sync.flushAll(); updateStatus(); });
 
 updateStatus();

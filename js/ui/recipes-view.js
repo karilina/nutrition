@@ -25,6 +25,14 @@ function renderList() {
 }
 
 /* ---- Üks retsept ---- */
+// Lisanupud retsepti vaatesse (nt „+ Päevikusse“), mida teised moodulid saavad lisada
+const viewActions = [];
+export const addRecipeViewAction = fn => viewActions.push(fn);
+function drawActions() {
+  $('#r-actions').innerHTML = viewActions.map((fn, i) => `<button class="btn" data-act="${i}">${esc(fn(cur).label)}</button>`).join('');
+  $$('#r-actions [data-act]').forEach(b => b.addEventListener('click', () => { saveNow(); viewActions[+b.dataset.act](clone(cur)).run(); }));
+}
+
 let cur = null;        // avatud retsepti koopia; salvestatakse automaatselt
 let curSaved = false;  // kas see on juba andmetes olemas
 let timer = null;
@@ -59,6 +67,7 @@ function renderRecipe(arg) {
   set('#r-notes', cur.notes || '');
   drawItems();
   drawTotals();
+  drawActions();
 }
 const drawItems = () => renderIngredients($('#r-items'), cur.items, () => { drawTotals(); saveSoon(); });
 const drawTotals = () => { $('#r-totals').innerHTML = totalsTable(cur); };

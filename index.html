@@ -76,6 +76,7 @@ label.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--accen
 .btn.block{display:block;width:100%;margin:12px 0}
 .btn.small{padding:6px 10px;font-size:14px}
 .btn:disabled{opacity:.5}
+.seg button:disabled{opacity:.4}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
 .card h3{margin:0 0 6px;font-size:16px}
@@ -229,7 +230,40 @@ table.tot .k{color:var(--k);font-weight:600} table.tot .p{color:var(--p)} table.
       <div class="hint">Valmis toidu kaal teeb arvutuse „100 g kohta“ täpseks: toidu kaal muutub keetmisel (vesi aurustub, pasta ja tangud imavad vett).</div>
       <label>Märkmed<textarea id="r-notes" placeholder="Valmistamine, nipid…"></textarea></label>
     </div>
+    <div class="actions" id="r-actions" style="margin:0 0 4px"></div>
     <button class="btn danger block" id="r-del">Kustuta retsept</button>
+  </section>
+
+  <!-- RETSEPT PÄEVIKUS (koopia muutmine) -->
+  <section id="view-entry" class="view">
+    <button class="back" id="e-back">‹ Päevik</button>
+    <div class="hint" id="e-src"></div>
+    <input class="title-input" id="e-name" placeholder="Nimi" autocomplete="off">
+    <div class="card">
+      <div id="e-meal"></div>
+      <div id="e-amount"></div>
+    </div>
+    <div class="card">
+      <h3>Koostisosad</h3>
+      <div id="e-items"></div>
+      <button class="btn block" id="e-add">+ Lisa koostisosa</button>
+    </div>
+    <div class="card">
+      <h3>Toiteväärtus</h3>
+      <div id="e-totals"></div>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <label>Portsjonite arv<input id="e-servings" inputmode="decimal" placeholder="nt 4"></label>
+        <label>Valmis toidu kaal, g<input id="e-cooked" inputmode="decimal" placeholder="valikuline"></label>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:0">
+      <button class="btn danger" id="e-del">Eemalda</button>
+      <span class="spacer"></span>
+      <button class="btn" id="e-asnew">Salvesta uue retseptina</button>
+    </div>
+    <button class="btn primary block" id="e-save">Salvesta</button>
   </section>
 
   <!-- SEADED -->

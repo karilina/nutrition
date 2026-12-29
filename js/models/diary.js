@@ -1,8 +1,8 @@
 // Päeviku reeglid (puhtad funktsioonid).
 // Päevik on kuude kaupa: diary/2026-12.json. Iga kirje on koopia: nimi ja KBJU
 // salvestatakse lisamise hetkel, nii et toote hilisem muutmine ajalugu ei muuda.
-import { uid, monthOf, parseDateKey } from '../util.js';
-import { forGrams, add, zero } from '../nutrition.js';
+import { uid, monthOf, parseDateKey, num } from '../util.js';
+import { forGrams, add, zero, scale, recipeTotals, recipeBaseWeight } from '../nutrition.js';
 import { per100Of } from './products.js';
 
 export const MEALS = [
@@ -27,9 +27,60 @@ export function productEntry(product, grams, date, meal) {
   };
 }
 
-// Kirjete tüübid: igal tüübil oma arvutus. Uus tüüp (nt retsept) lisatakse siia.
+/* ---- Retsept päevikus: täielik koopia, mida saab muuta originaali puutumata ---- */
+// amount: { mode: 'portions' | 'grams', value }
+export function recipeEntry(recipe, getProduct, date, meal, amount) {
+  const items = [];
+  for (const line of recipe.items || []) {
+    const p = getProduct(line.productId);
+    if (!p) continue; // kustutatud toode ei andnud ka retseptis midagi
+    items.push({ id: uid(), productId: p.id, name: p.name, grams: num(line.grams) || 0, per100: per100Of(p) });
+  }
+  const e = {
+    id: uid(), date, meal, type: 'recipe',
+    sourceRecipeId: recipe.id, name: recipe.name || 'Nimetu retsept',
+    items, servings: num(recipe.servings) || '', cooked: num(recipe.cooked) || '',
+    amount: null,
+    created: new Date().toISOString(),
+  };
+  e.amount = amount || defaultAmount(e); // koopia järgi: kustutatud toodete grammid ei loe
+  return e;
+}
+
+// Vaikimisi: 1 portsjon, kui portsjonid on teada; muidu kogu toit
+// (getProduct pole vaja päeviku koopia puhul, kus per100 on ridadel)
+export function defaultAmount(recipe, getProduct) {
+  if (num(recipe.servings)) return { mode: 'portions', value: 1 };
+  return { mode: 'grams', value: Math.round(recipeBaseWeight(recipe, recipeTotals(recipe, getProduct))) };
+}
+
+// Mitu osa kogu toidust söödi (0…)
+export function eatenFactor(e) {
+  const v = num(e.amount?.value) || 0;
+  if (e.amount?.mode === 'portions') {
+    const sv = num(e.servings);
+    return sv ? v / sv : 0;
+  }
+  const base = recipeBaseWeight(e, recipeTotals(e));
+  return base ? v / base : 0;
+}
+
+export const recipeEntryMacros = e => scale(recipeTotals(e), eatenFactor(e));
+
+// Koopia → uus retsept retseptide nimekirja
+export function recipeFromEntry(e, name) {
+  return {
+    id: uid(), name: name || e.name,
+    items: e.items.filter(l => l.productId).map(l => ({ id: uid(), productId: l.productId, grams: num(l.grams) || '' })),
+    servings: e.servings || '', cooked: e.cooked || '', notes: '',
+    updated: new Date().toISOString(),
+  };
+}
+
+// Kirjete tüübid: igal tüübil oma arvutus
 const entryTypes = {
   product: e => forGrams(e.per100, e.grams),
+  recipe: recipeEntryMacros,
 };
 export const registerEntryType = (type, macrosFn) => { entryTypes[type] = macrosFn; };
 export const entryMacros = e => (entryTypes[e.type] || (() => zero()))(e);
