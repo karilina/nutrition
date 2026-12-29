@@ -8,6 +8,7 @@ import { initSettingsView } from './ui/settings-view.js';
 import { initDiaryView } from './ui/diary-view.js';
 import { initProfileSettings } from './ui/profile-settings.js';
 import { initDiaryRecipes, flushEntryEditor } from './ui/diary-recipes.js';
+import { initBatch } from './ui/batch.js';
 import { scanLookup } from './ui/scanner.js';
 
 const reloadAll = () => sync.loadAll(allFiles());
@@ -34,6 +35,7 @@ initSettingsView({ reloadAll });
 initDiaryView();
 initProfileSettings();
 initDiaryRecipes();
+initBatch();
 
 onSyncChange((path, kind) => {
   updateStatus();

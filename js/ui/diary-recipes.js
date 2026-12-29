@@ -136,6 +136,8 @@ function saveWork() {
 function leaveEditor() {
   if (dirty() && confirm('Salvestada muudatused selles toidukorras?')) saveWork();
   work = null; original = null;
+  // Eemalda vaate väljad, et samanimelised väljad aknas ei läheks segamini
+  ['#e-meal', '#e-amount', '#e-items', '#e-totals'].forEach(sel => { $(sel).innerHTML = ''; });
 }
 
 export function initDiaryRecipes() {

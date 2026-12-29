@@ -16,7 +16,9 @@ function renderList() {
   const list = all.filter(r => matches(q, r.name, ...(r.items || []).map(it => productById(it.productId)?.name || ''))).sort(byName);
   $('#list-recipes').innerHTML = list.map(r => {
     const t = recipeTotals(r, productById), sv = num(r.servings);
-    const parts = [`${(r.items || []).length} koostisosa`, `${fmt(t.kcal, 0)} kcal kokku`];
+    const parts = r.kind === 'batch'
+      ? ['Partii', `${fmt(t.kcal / (num(r.cooked) || 1) * 100, 0)} kcal / 100 g valmis`]
+      : [`${(r.items || []).length} koostisosa`, `${fmt(t.kcal, 0)} kcal kokku`];
     if (sv) parts.push(`${fmt(t.kcal / sv, 0)} kcal portsjon`);
     return `<button class="item" data-id="${esc(r.id)}"><div class="name">${esc(r.name || 'Nimetu retsept')}</div><div class="meta">${parts.join(' · ')}</div></button>`;
   }).join('');
