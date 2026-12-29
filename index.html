@@ -136,6 +136,12 @@ table.tot .k{color:var(--k);font-weight:600} table.tot .p{color:var(--p)} table.
 .big{font-size:28px;font-weight:700}
 .loading{padding:30px;text-align:center;color:var(--muted)}
 
+.seg{display:flex;gap:4px;background:var(--line);border-radius:10px;padding:3px;margin:8px 0 6px}
+.seg button{flex:1;border:0;background:none;border-radius:8px;padding:7px 0;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--text);font-weight:600}
+.list.flat{border:0;border-radius:0}
+.list-head{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:10px 14px 4px;background:var(--bg)}
+.center{text-align:center;margin:8px 0 16px}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);
   background:var(--text);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.show{opacity:1}
@@ -221,6 +227,7 @@ table.tot .k{color:var(--k);font-weight:600} table.tot .p{color:var(--p)} table.
       <div class="hint">Kustutab tokeni sellest brauserist. Andmed GitHubis jäävad alles.</div>
       <button class="btn danger block" id="s-forget">Unusta token</button>
     </div>
+    <div class="hint center" id="app-version"></div>
   </section>
 </main>
 
@@ -239,6 +246,6 @@ table.tot .k{color:var(--k);font-weight:600} table.tot .p{color:var(--p)} table.
 <div class="toast" id="toast"></div>
 
 <script src="html5-qrcode.min.js"></script>
-<script src="app.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

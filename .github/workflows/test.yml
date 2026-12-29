@@ -1,0 +1,21 @@
+name: Testid
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Süntaksi kontroll
+        run: for f in js/*.js js/*/*.js; do node --check "$f"; done
+      - name: Testid
+        run: node --test tests/*.test.js
